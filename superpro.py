@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """superpro.py — Zero-dep multi-model Pro-Mode harness (4 modes, KV caching, resume, --sub)."""
 
-import argparse, email.utils, json, math, os, random, re, shutil, signal, subprocess, sys, time, urllib.error, urllib.request
+import argparse, email.utils, http.client, json, math, os, random, re, shutil, signal, subprocess, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
@@ -163,7 +163,7 @@ def post_json(url: str, headers: dict, payload: dict) -> dict:
             if e.code in (429, 500, 502, 503, 504, 529) and i < 3:
                 time.sleep(retry_delay(e.headers.get("Retry-After"), i)); continue
             raise RuntimeError(f"HTTP {e.code} {url}: {e.read().decode(errors='replace')[:400]}") from e
-        except (urllib.error.URLError, TimeoutError) as e:
+        except (urllib.error.URLError, http.client.HTTPException, ConnectionError, TimeoutError) as e:
             if isinstance(e, TimeoutError) or isinstance(getattr(e, "reason", None), TimeoutError) or i == 3:
                 raise RuntimeError(f"Network/timeout {url}: {e}") from e
             time.sleep(retry_delay(None, i))
