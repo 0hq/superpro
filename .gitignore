@@ -1,5 +1,6 @@
 .env
 .env.*
+superpro_runs/
 council_runs/
 __pycache__/
 *.pyc

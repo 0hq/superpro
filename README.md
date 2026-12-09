@@ -1,4 +1,4 @@
-# council
+# superpro
 
 Single-file, zero-dependency Python harness for multi-model deep reasoning across Claude (`claude-fable-5-2`), GPT (`gpt-6.2-astra`), and Gemini (`gemini-4-carbon`) with max reasoning effort, native web search, thread-level KV caching, crash-safe resume, and full run archival.
 
@@ -27,22 +27,22 @@ GEMINI_API_KEY=...
 
 ```bash
 # Preview token/cost estimate without running
-python3 council.py --dry-run "Your prompt"
+python3 superpro.py --dry-run "Your prompt"
 
 # Run default council mode (API keys)
-python3 council.py "Your prompt"
+python3 superpro.py "Your prompt"
 
 # Run on local CLI subscriptions ($0 API)
-python3 council.py --sub "Your prompt"
+python3 superpro.py --sub "Your prompt"
 
 # Choose an architecture
-python3 council.py -m sweep "Your prompt"
-python3 council.py -m crucible "Your prompt"
-python3 council.py -m relay "Your prompt"
+python3 superpro.py -m sweep "Your prompt"
+python3 superpro.py -m crucible "Your prompt"
+python3 superpro.py -m relay "Your prompt"
 
 # Resume an interrupted or partially failed run
-python3 council.py --resume latest
-python3 council.py --resume council_runs/<run_dir>
+python3 superpro.py --resume latest
+python3 superpro.py --resume superpro_runs/<run_dir>
 ```
 
 Common flags:
@@ -56,10 +56,10 @@ Common flags:
 
 ## Saved Artifacts
 
-Every call is checkpointed immediately under `council_runs/<mode>_<timestamp>_<pid>/`:
+Every call is checkpointed immediately under `superpro_runs/<mode>_<timestamp>_<pid>/`:
 
 - `run.json` — prompt, flags, mode, and backend
 - `events.jsonl` — append-only log of every call (timestamps, inputs, outputs, usage, serialized thread state for `--resume`)
 - `calls/*.md` — individual transcript per call (system prompt, exact input, output/error, sources)
 - `report.md` / `report.json` — final formatted report and full JSON archive (`progress.md` is updated live while running)
-- `council_runs/history.jsonl` — one-line index of all completed runs
+- `superpro_runs/history.jsonl` — one-line index of all completed runs

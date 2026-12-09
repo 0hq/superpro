@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-council.py — Simple flagship Pro-Mode harness with 4 general architectures & thread caching (zero deps).
+superpro.py — Simple flagship Pro-Mode harness with 4 general architectures & thread caching (zero deps).
 
 Modes (--mode):
   council  (default) 6 parallel drafts -> 3 cross-review threads -> 2 cached finals -> cached diff note
@@ -9,13 +9,13 @@ Modes (--mode):
   relay              Fable -> Astra -> Carbon sequential full rewrites (baton open question) -> Fable final (cached)
 
 Usage:
-  python3 council.py --dry-run "Your prompt"
-  python3 council.py --sub "Your prompt"
-  python3 council.py --mode sweep "Your prompt"
-  python3 council.py --mode crucible "Your prompt"
-  python3 council.py --mode relay "Your prompt"
-  python3 council.py --resume latest
-  python3 council.py --resume council_runs/<run_dir>
+  python3 superpro.py --dry-run "Your prompt"
+  python3 superpro.py --sub "Your prompt"
+  python3 superpro.py --mode sweep "Your prompt"
+  python3 superpro.py --mode crucible "Your prompt"
+  python3 superpro.py --mode relay "Your prompt"
+  python3 superpro.py --resume latest
+  python3 superpro.py --resume superpro_runs/<run_dir>
 """
 
 import argparse, email.utils, json, math, os, random, re, shutil, signal, subprocess, sys, time, urllib.error, urllib.request
@@ -290,7 +290,7 @@ class RunStore:
         cost = sum(float(c.get("cost", 0.0)) for c in calls)
         parts = [
             f"# In-Progress [{self.meta['mode']}] ({self.run_dir.name}) — {len(calls)} calls saved | ~${cost:.4f}",
-            f"\n> Resume with: `python3 council.py --resume {self.run_dir}`",
+            f"\n> Resume with: `python3 superpro.py --resume {self.run_dir}`",
             f"\n## Prompt\n{self.meta['prompt']}\n\n---",
         ]
         by_stage: dict[str, list[dict]] = {}
@@ -1109,7 +1109,7 @@ def save(res: dict, run_dir: Path) -> Path:
     cost_lbl = f"$0 API (sub; ~${equiv:.4f} equiv)" if is_sub and cost == 0 else f"~${cost:.4f}"
     md, js = run_dir / "report.md", run_dir / "report.json"
     parts = [
-        f"# Council [{res['mode']}] ({run_dir.name}) — {len(res['calls'])} ok, {len(res['errors'])} failed | {srch} searches | {cached:,} cached tok | {cost_lbl}",
+        f"# SuperPro [{res['mode']}] ({run_dir.name}) — {len(res['calls'])} ok, {len(res['errors'])} failed | {srch} searches | {cached:,} cached tok | {cost_lbl}",
         f"\n## Prompt\n{res['prompt']}",
     ]
     for f in res["finals"]:
@@ -1156,7 +1156,7 @@ def main(argv=None) -> int:
     p.add_argument("--max-searches", type=int, default=0, help="Optional per-call search cap (default: 0 = uncapped)")
     p.add_argument("--est-scale", type=float, default=1.0)
     p.add_argument("--max-workers", type=int, default=8)
-    p.add_argument("--out-dir", default="council_runs")
+    p.add_argument("--out-dir", default="superpro_runs")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("-y", "--yes", action="store_true")
     a = p.parse_args(argv)
@@ -1272,7 +1272,7 @@ def main(argv=None) -> int:
         print(f"\n\nInterrupted! {len(store.done)} call(s) saved (~${tot_saved:.4f} API spent).", file=sys.stderr)
         if (run_dir / "progress.md").is_file():
             print(f"Partial progress: {run_dir / 'progress.md'}", file=sys.stderr)
-        print(f"Resume anytime:   python3 council.py --resume {run_dir}", file=sys.stderr)
+        print(f"Resume anytime:   python3 superpro.py --resume {run_dir}", file=sys.stderr)
         return 130
     except Exception as e:
         tot_saved = sum(float(c.get("cost", 0.0)) for c in store.done.values())
@@ -1280,7 +1280,7 @@ def main(argv=None) -> int:
         print(f"Saved:            {len(store.done)} call(s) (~${tot_saved:.4f} API spent)", file=sys.stderr)
         if (run_dir / "progress.md").is_file():
             print(f"Partial progress: {run_dir / 'progress.md'}", file=sys.stderr)
-        print(f"Resume anytime:   python3 council.py --resume {run_dir}", file=sys.stderr)
+        print(f"Resume anytime:   python3 superpro.py --resume {run_dir}", file=sys.stderr)
         return 1
     finally:
         if prev_sigterm is not None:
