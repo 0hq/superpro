@@ -1,6 +1,9 @@
 ```
-superpro — zero-dep multi-model pro-mode harness (claude, gpt, gemini)
+***superpro***
+a zero-dep multi-model pro-mode harness
 max reasoning + web search + kv thread caching + crash-safe resume + full logs
+
+cost per query: ~$4-14 council/sweep, ~$2-6 crucible/relay ($0 api w/ --sub)
 
 modes (-m):
   council   6 drafts (2x each) -> 3 cross-reviews -> cached final (fable) -> note
@@ -17,7 +20,6 @@ usage:
 
 keys (api mode): ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY
 models:          --flagships / --final accept aliases or any claude/gpt/gemini/provider:slug
-cost (api mode): ~$4-14 council/sweep, ~$2-6 crucible/relay (max reasoning + search; $0 api w/ --sub)
 logs & outputs:  superpro_runs/<run>/{run.json,events.jsonl,calls/*.md,report.md,report.json}
 flags:           python3 superpro.py -h
 ```
