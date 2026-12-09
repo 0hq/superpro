@@ -16,6 +16,7 @@ usage:
   python3 superpro.py --resume latest      # resume interrupted or failed run
 
 keys (api mode): ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY
+cost (api mode): ~$4-14 council/sweep, ~$2-6 crucible/relay (max reasoning + search; $0 api w/ --sub)
 logs & outputs:  superpro_runs/<run>/{run.json,events.jsonl,calls/*.md,report.md,report.json}
 flags:           python3 superpro.py -h
 ```
